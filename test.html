@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<body>
+    <h1>Tripmate Live Test</h1>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script>
+        const socket = io("http://localhost:8000");
+        socket.on("connect", () => {
+            console.log("Connected to Tripmate! ID:", socket.id);
+            // Simulate sending a location update
+            socket.emit("updateLocation", {
+                userId: "Sanjay",
+                location: { lat: 12.97, lng: 80.24 }
+            });
+        });
+        socket.on("locationChanged", (data) => {
+            console.log("Broadcast received from server:", data);
+        });
+    </script>
+</body>
+
+</html>
